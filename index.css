@@ -1,0 +1,102 @@
+"use client";
+
+import { motion } from "motion/react";
+import Header from "@/components/Header";
+import UploadForm from "@/components/UploadForm";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+
+export default function UploadPage() {
+  return (
+    <div className="min-h-screen">
+      <Header />
+      
+      <motion.main
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="py-12 px-4 relative overflow-hidden"
+      >
+        {/* Animated background pattern */}
+        <div className="absolute inset-0 opacity-5">
+          {[...Array(15)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-24 h-24 border-4 border-yellow-400"
+              style={{
+                left: `${(i * 15) % 100}%`,
+                top: `${(i * 20) % 100}%`,
+              }}
+              animate={{
+                y: [0, -30, 0],
+                rotate: [0, 180, 360],
+              }}
+              transition={{
+                duration: 4 + i * 0.5,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="max-w-4xl mx-auto relative z-10">
+          {/* Back button */}
+          <Link href="/">
+            <motion.div
+              whileHover={{ x: -5 }}
+              className="inline-flex items-center gap-2 text-yellow-300 hover:text-yellow-400 mb-8 cursor-pointer"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              <span>Повернутися на головну</span>
+            </motion.div>
+          </Link>
+
+          <UploadForm />
+
+          {/* Instructions */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-12 bg-[#1a0f08] border-2 border-yellow-400/50 rounded-lg p-6"
+          >
+            <h3 className="text-2xl text-yellow-400 font-bold mb-4">📝 Інструкції</h3>
+            <ul className="space-y-3 text-yellow-300">
+              <li className="flex gap-3">
+                <span className="text-yellow-400">•</span>
+                <span>Завантажуйте лише свої власні скріншоти з нашого сервера</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-yellow-400">•</span>
+                <span>Максимальний розмір файлу: 5 MB</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-yellow-400">•</span>
+                <span>Підтримувані формати: PNG, JPG, WEBP</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-yellow-400">•</span>
+                <span>Використовуйте описову назву для вашої будівлі</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-yellow-400">•</span>
+                <span>Вкажіть ваш ігровий нікнейм точно як на сервері</span>
+              </li>
+            </ul>
+          </motion.div>
+        </div>
+      </motion.main>
+
+      {/* Footer */}
+      <motion.footer 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.5 }}
+        className="py-8 px-4 text-center border-t-2 border-yellow-400/20"
+      >
+        <p className="text-yellow-400/60">© 2026 Важива SMP. Всі права захищені.</p>
+      </motion.footer>
+    </div>
+  );
+}

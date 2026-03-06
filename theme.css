@@ -1,0 +1,76 @@
+"use client";
+
+import { motion } from "motion/react";
+import Link from "next/link";
+import Header from "@/components/Header";
+
+export default function NotFound() {
+  return (
+    <div className="min-h-screen">
+      <Header />
+      
+      <motion.main
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6 }}
+        className="flex flex-col items-center justify-center py-20 px-4"
+      >
+        <div className="text-center">
+          <motion.h1
+            initial={{ y: -20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-9xl font-bold text-yellow-400 mb-4"
+          >
+            404
+          </motion.h1>
+          
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="mb-8"
+          >
+            <h2 className="text-4xl text-yellow-300 mb-4">Сторінку не знайдено</h2>
+            <p className="text-xl text-yellow-400/80 mb-8">
+              Схоже, ви заблукали в печері... Давайте повернемось назад!
+            </p>
+          </motion.div>
+
+          <Link href="/">
+            <motion.div
+              whileHover={{ scale: 1.05, y: -5 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-block bg-yellow-400 text-[#2a1810] px-8 py-3 rounded-lg font-bold hover:bg-yellow-300 transition-colors shadow-lg shadow-yellow-400/50 cursor-pointer"
+            >
+              Повернутися додому
+            </motion.div>
+          </Link>
+        </div>
+
+        {/* Animated blocks */}
+        <div className="absolute inset-0 pointer-events-none opacity-5 overflow-hidden">
+          {[...Array(10)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-20 h-20 border-4 border-yellow-400"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+              animate={{
+                y: [0, -30, 0],
+                rotate: [0, 180, 360],
+              }}
+              transition={{
+                duration: 3 + i * 0.5,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+            />
+          ))}
+        </div>
+      </motion.main>
+    </div>
+  );
+}
